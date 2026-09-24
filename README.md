@@ -165,5 +165,4 @@ Check `crm_drafts.txt` or your GoDaddy CRM dashboard for synced leads and pre-co
 ## 🤝 Contact and Support
 For pipeline queries, API key rotations, or platform enhancements, please contact:
 *   **Engineering Lead**: iamvazu (GitHub)
-*   **Project Sponsor**: Ian Kishander (ian.kishander@gmail.com)
 *   **Company Headquarters**: Suraj Wood Products Pvt Ltd ([maps.app.goo.gl/iUHqrGrSFW4rcUgS9](https://maps.app.goo.gl/iUHqrGrSFW4rcUgS9))
