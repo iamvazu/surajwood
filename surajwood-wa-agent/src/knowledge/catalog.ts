@@ -481,6 +481,36 @@ export const CATALOG_IMAGES: Record<string, { title: string; url: string; captio
     url: "https://www.surajwood.com/images/products/membrane-shutters/008-pt-alpin-weib.jpg",
     caption: "⚪ *008-PT Alpin Weiß* — Porcelain Touch pristine European matte white.",
   },
+  sw_md_101: {
+    title: "SW-MD-101 Classical Double-Step Shaker Membrane Shutter",
+    url: "https://www.surajwood.com/images/products/membrane-shutters/designs/msd-01.jpg",
+    caption: "🚪 *Design SW-MD-101 | Classical Double-Step Shaker* — Dual-tier stepped border on 18mm HDMR (available in all 36 foils).",
+  },
+  sw_md_102: {
+    title: "SW-MD-102 Beveled Chamfer Shaker Membrane Shutter",
+    url: "https://www.surajwood.com/images/products/membrane-shutters/designs/msd-02.jpg",
+    caption: "🚪 *Design SW-MD-102 | Beveled Chamfer Shaker* — 45° precision chamfered inner frame on 18mm HDMR.",
+  },
+  sw_md_103: {
+    title: "SW-MD-103 Heritage Stile & Rail Raised Panel",
+    url: "https://www.surajwood.com/images/products/membrane-shutters/designs/msd-03.jpg",
+    caption: "🚪 *Design SW-MD-103 | Heritage Stile & Rail* — 5-piece joinery look molded in a single seamless 3D membrane (shown in 004-PS Reed Green).",
+  },
+  sw_md_104: {
+    title: "SW-MD-104 Slim Micro-Shaker Frame",
+    url: "https://www.surajwood.com/images/products/membrane-shutters/designs/msd-04.jpg",
+    caption: "🚪 *Design SW-MD-104 | Slim Micro-Shaker Frame* — Modern 22mm narrow perimeter Shaker border.",
+  },
+  sw_md_105: {
+    title: "SW-MD-105 Grand Double-Recessed Manor",
+    url: "https://www.surajwood.com/images/products/membrane-shutters/designs/msd-05.jpg",
+    caption: "🚪 *Design SW-MD-105 | Grand Double-Recessed Manor* — Multi-tier concentric routing in Vintage White Oak.",
+  },
+  sw_md_106: {
+    title: "SW-MD-106 Artisan Cross-Rail Shaker",
+    url: "https://www.surajwood.com/images/products/membrane-shutters/designs/msd-06.jpg",
+    caption: "🚪 *Design SW-MD-106 | Artisan Cross-Rail Shaker* — Intersecting stile-and-rail V-grooves on 18mm HDMR.",
+  },
 };
 
 export const SUBSTRATES_INFO = {

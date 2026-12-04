@@ -23,9 +23,11 @@ import {
   MEMBRANE_CATEGORIES,
   MEMBRANE_SHADES,
   MEMBRANE_FEATURES,
+  MEMBRANE_DESIGNS,
   MEMBRANE_PROFILES,
   MEMBRANE_FAQS,
   MembraneShade,
+  MembraneDesign,
 } from "@/data/membrane-shutters";
 
 const HERO_SLIDES = [
@@ -63,8 +65,19 @@ export default function MembraneClient() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeModalShade, setActiveModalShade] = useState<MembraneShade | null>(null);
+  const [activeModalDesign, setActiveModalDesign] = useState<MembraneDesign | null>(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formState, setFormState] = useState({ name: "", email: "", phone: "", city: "", shadePreference: "" });
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const designParam = params.get("design");
+      if (designParam) {
+        setFormState((prev) => ({ ...prev, shadePreference: designParam }));
+      }
+    }
+  }, []);
 
   // Hero Slideshow state
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -98,13 +111,33 @@ export default function MembraneClient() {
     });
   }, [selectedCategory, searchQuery]);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: formState.name,
+          email: formState.email,
+          phone: formState.phone,
+          city: formState.city,
+          inquiry_type: "Request Sample Kit",
+          product_interest: ["Membrane Shutters"],
+          source_page: "/products/membrane-shutters",
+          message: formState.shadePreference
+            ? `Membrane Shutter Inquiry / Design Preference: ${formState.shadePreference}`
+            : "3D Membrane Shutters Catalog & Pricing Inquiry",
+        }),
+      });
+    } catch {
+      // Non-blocking UI feedback
+    }
     setFormSubmitted(true);
     setTimeout(() => {
       setFormSubmitted(false);
       setFormState({ name: "", email: "", phone: "", city: "", shadePreference: "" });
-    }, 5000);
+    }, 6000);
   };
 
   return (
@@ -333,6 +366,107 @@ export default function MembraneClient() {
                 <p className="text-gray-600 text-sm leading-relaxed">
                   {feature.description}
                 </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Signature CNC Shutter Design Catalog (SW-MD-101 to SW-MD-106) ─── */}
+      <section id="shutter-designs" className="py-24 bg-[#FAF9F6] border-b border-gray-200/70 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div className="max-w-2xl">
+              <span className="inline-block text-[#C0392B] bg-[#C0392B]/10 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-3">
+                CNC Routed Shutter Designs
+              </span>
+              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0F172A] leading-tight">
+                Signature Shutter Designs <br className="hidden sm:inline" />
+                &amp; Model Numbers
+              </h2>
+              <p className="text-gray-600 mt-4 text-base sm:text-lg leading-relaxed">
+                Specify by official design number (<strong className="text-[#0F172A]">SW-MD-101</strong> to <strong className="text-[#0F172A]">SW-MD-106</strong>). Every CNC-milled profile can be vacuum-thermoformed in any of our 36 Wood Grain, Porcelain Touch, Perfect Silk, or Ceramic Satin foils.
+              </p>
+            </div>
+            <button
+              onClick={() => document.getElementById("inquire-form")?.scrollIntoView({ behavior: "smooth" })}
+              className="self-start md:self-end bg-[#0F172A] hover:bg-[#C0392B] text-white font-bold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg flex items-center gap-2"
+            >
+              <span>Request Custom CNC Quote</span>
+              <ArrowRight size={15} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {MEMBRANE_DESIGNS.map((design) => (
+              <div
+                key={design.designNo}
+                onClick={() => setActiveModalDesign(design)}
+                className="group cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-200/90 hover:border-[#C0392B] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col"
+              >
+                <div className="relative aspect-[4/5] bg-[#F3EFEA] overflow-hidden">
+                  <Image
+                    src={design.image}
+                    alt={`${design.designNo} ${design.name} — SurajWood 3D Membrane Shutter`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/15 opacity-80 group-hover:opacity-90 transition-opacity" />
+
+                  <span className="absolute top-4 left-4 bg-[#0F172A]/95 backdrop-blur-md text-white font-mono font-black text-xs tracking-wider px-3.5 py-1.5 rounded-xl border border-white/15 shadow-lg">
+                    {design.designNo}
+                  </span>
+                  <span className="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-[#0F172A] text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                    {design.styleTag}
+                  </span>
+
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span className="opacity-0 group-hover:opacity-100 bg-[#C0392B] text-white text-xs font-bold px-4 py-2 rounded-full shadow-xl flex items-center gap-1.5 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                      <Maximize2 size={13} /> View {design.designNo} Specs
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-4 left-5 right-5">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-[#F5B09E] mb-0.5">
+                      Shown in {design.featuredFinish}
+                    </p>
+                    <h3 className="font-heading font-bold text-xl text-white leading-snug">
+                      {design.name}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="p-6 flex-grow flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-bold text-[#C0392B] mb-2">
+                      {design.routingSpec}
+                    </p>
+                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                      {design.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <span className="text-[11px] font-bold text-gray-500">
+                      Available in all 36 Foils
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setFormState((prev) => ({
+                          ...prev,
+                          shadePreference: `Design ${design.designNo} (${design.name})`,
+                        }));
+                        document.getElementById("inquire-form")?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="text-xs font-black text-[#C0392B] hover:underline flex items-center gap-1"
+                    >
+                      Select {design.designNo} <ArrowRight size={13} />
+                    </button>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -780,6 +914,92 @@ export default function MembraneClient() {
           </div>
         </div>
       </section>
+
+      {/* ─── Interactive Design Modal (Zoom & Specs) ─── */}
+      {activeModalDesign && (
+        <div
+          onClick={() => setActiveModalDesign(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-gray-200 flex flex-col md:flex-row max-h-[92vh]"
+          >
+            <button
+              onClick={() => setActiveModalDesign(null)}
+              aria-label="Close modal"
+              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-colors"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="relative w-full md:w-1/2 aspect-[4/5] bg-[#F3EFEA] shrink-0">
+              <Image
+                src={activeModalDesign.image}
+                alt={`${activeModalDesign.designNo} ${activeModalDesign.name}`}
+                fill
+                className="object-cover"
+              />
+              <span className="absolute top-4 left-4 bg-[#0F172A]/90 backdrop-blur-md text-white font-mono text-xs font-black px-3.5 py-1.5 rounded-xl">
+                Design No: {activeModalDesign.designNo}
+              </span>
+            </div>
+
+            <div className="p-6 md:p-8 w-full md:w-1/2 flex flex-col justify-between overflow-y-auto">
+              <div>
+                <span className="inline-block text-xs font-black uppercase tracking-widest text-[#C0392B] bg-[#C0392B]/10 px-3 py-1 rounded-full mb-3">
+                  {activeModalDesign.styleTag} • {activeModalDesign.designNo}
+                </span>
+                <h3 className="font-heading font-black text-2xl sm:text-3xl text-[#0F172A] mb-2">
+                  {activeModalDesign.name}
+                </h3>
+                <p className="text-xs font-bold text-gray-500 mb-4">
+                  Shown in: <span className="text-[#0F172A]">{activeModalDesign.featuredFinish}</span>
+                </p>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                  {activeModalDesign.description}
+                </p>
+
+                <div className="bg-[#FAF9F6] rounded-2xl p-4 border border-gray-200/80 mb-6">
+                  <p className="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">
+                    CNC Routing Specification
+                  </p>
+                  <p className="text-xs font-bold text-[#0F172A]">{activeModalDesign.routingSpec}</p>
+                </div>
+
+                <div className="mb-6">
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+                    Ideal Applications:
+                  </p>
+                  <ul className="space-y-1.5">
+                    {activeModalDesign.idealFor.map((app, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-xs font-semibold text-gray-700">
+                        <CheckCircle2 size={14} className="text-[#C0392B]" />
+                        <span>{app}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <button
+                onClick={() => {
+                  setFormState((prev) => ({
+                    ...prev,
+                    shadePreference: `Design ${activeModalDesign.designNo} (${activeModalDesign.name})`,
+                  }));
+                  setActiveModalDesign(null);
+                  document.getElementById("inquire-form")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="w-full bg-[#C0392B] hover:bg-[#A93226] text-white font-bold py-3.5 rounded-xl transition-all text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#C0392B]/20"
+              >
+                <span>Request Quote for {activeModalDesign.designNo}</span>
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ─── Interactive Swatch Modal (Zoom & Specs) ─── */}
       {activeModalShade && (

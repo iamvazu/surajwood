@@ -5,6 +5,7 @@ import MembraneHomeSection from "@/components/sections/MembraneHomeSection";
 import AluminumHomeSection from "@/components/sections/AluminumHomeSection";
 import ClientLogos from "@/components/sections/ClientLogos";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import CertificationsShowcase from "@/components/sections/CertificationsShowcase";
 import HomeTechnicalComparison from "@/components/sections/HomeTechnicalComparison";
 import ApplicationShowcase from "@/components/sections/ApplicationShowcase";
 import TestimonialCarousel from "@/components/sections/TestimonialCarousel";
@@ -58,6 +59,7 @@ export default async function HomePage() {
       <AluminumHomeSection />
       <ClientLogos />
       <WhyChooseUs />
+      <CertificationsShowcase variant="cream" />
       <HomeTechnicalComparison />
       <ApplicationShowcase />
       <TestimonialCarousel testimonials={data.testimonials} />

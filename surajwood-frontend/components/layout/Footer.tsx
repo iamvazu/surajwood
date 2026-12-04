@@ -51,6 +51,7 @@ const presence = [
 const quickLinks = [
   { name: "Cost Estimator Tool", href: "/cost-estimator" },
   { name: "Architect & OEM Portal", href: "/architects" },
+  { name: "Certifications & ISO", href: "/about#certifications" },
   { name: "Manufacturing Hub", href: "/about" },
   { name: "Technical Resources", href: "/downloads" },
   { name: "Design Blog", href: "/blog" },
@@ -96,6 +97,18 @@ export default function Footer() {
             </p>
 
             {/* Premium Minimal Social Links */}
+            <div className="flex flex-wrap items-center gap-1.5 mb-5">
+              {["ZED Gold", "GREENGUARD", "BIFMA L3", "ISO 9001", "ISO 14001", "ISO 45001", "CE"].map((badge) => (
+                <Link
+                  key={badge}
+                  href="/about#certifications"
+                  className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-gray-700/80 text-gray-300 hover:border-[#DC2626] hover:text-white transition-colors"
+                >
+                  {badge}
+                </Link>
+              ))}
+            </div>
+
             <div className="flex items-center gap-4 mt-auto">
               <a
                 href="https://www.instagram.com/surajwood_/"

@@ -181,10 +181,18 @@ export async function executeTool(
 
         if ((query.includes("acrylic") || query.includes("arcylic") || query.includes("acryl") || query.includes("panel")) && (query.includes("color") || query.includes("shade") || query.includes("swatch") || query.includes("card") || query.includes("pic") || query.includes("photo") || query.includes("finish"))) {
           matchedKeys.push("acrylux_solids_card", "acrymatte_solids_card", "acrylux_wood_card", "acrylux_metallics_card", "acryglass_card");
+        } else if (query.includes("101")) matchedKeys.push("sw_md_101");
+        else if (query.includes("102")) matchedKeys.push("sw_md_102");
+        else if (query.includes("103")) matchedKeys.push("sw_md_103");
+        else if (query.includes("104")) matchedKeys.push("sw_md_104");
+        else if (query.includes("105")) matchedKeys.push("sw_md_105");
+        else if (query.includes("106")) matchedKeys.push("sw_md_106");
+        else if (query.includes("membrane") && query.includes("design")) {
+          matchedKeys.push("sw_md_101", "sw_md_102", "sw_md_103", "sw_md_104", "sw_md_105", "sw_md_106");
         } else if (query.includes("membrane") && (query.includes("color") || query.includes("shade") || query.includes("swatch") || query.includes("finish") || query.includes("pic") || query.includes("photo"))) {
           matchedKeys.push("membrane_woodgrain", "membrane_reed_green", "membrane_parisian_blue", "membrane_alpin_white");
         } else if (query.includes("membrane") || query.includes("shaker") || query.includes("fluted")) {
-          matchedKeys.push("membrane_shaker", "membrane_fluted", "membrane_woodgrain");
+          matchedKeys.push("sw_md_101", "sw_md_103", "sw_md_104", "membrane_fluted");
         } else if (query.includes("ottimo")) matchedKeys.push("ottimo");
         else if (query.includes("aerolinea")) matchedKeys.push("aerolinea");
         else if (query.includes("luminare") || query.includes("led")) matchedKeys.push("luminare");

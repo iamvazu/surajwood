@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Download, FileText, CheckCircle2, Loader2, ArrowRight, Mail, MessageSquare, ExternalLink } from "lucide-react";
+import CertificationsShowcase from "@/components/sections/CertificationsShowcase";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -479,6 +480,9 @@ export default function DownloadsPage() {
           </div>
         )}
       </div>
+
+      {/* Ungated Official Certifications & Compliance Submittals */}
+      <CertificationsShowcase variant="light" />
     </div>
   );
 }

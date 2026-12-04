@@ -426,6 +426,86 @@ export const MEMBRANE_FEATURES = [
   },
 ];
 
+export interface MembraneDesign {
+  designNo: string;
+  name: string;
+  styleTag: string;
+  featuredFinish: string;
+  image: string;
+  routingSpec: string;
+  description: string;
+  idealFor: string[];
+}
+
+export const MEMBRANE_DESIGNS: MembraneDesign[] = [
+  {
+    designNo: "SW-MD-101",
+    name: "Classical Double-Step Shaker",
+    styleTag: "Neo-Classical",
+    featuredFinish: "028-WG Pino Aurelio White",
+    image: "/images/products/membrane-shutters/designs/msd-01.jpg",
+    routingSpec: "Dual-tier stepped ogee border routing • 18mm HDMR",
+    description:
+      "Refined double-stepped Classical Shaker contour wrapped seamlessly in white woodgrain foil. Combines traditional European joinery depth with 100% steam-sealed edges.",
+    idealFor: ["Modular Kitchen Base & Overhead", "Crockery Units", "Neo-Classical Wardrobes"],
+  },
+  {
+    designNo: "SW-MD-102",
+    name: "Beveled Chamfer Shaker",
+    styleTag: "Transitional",
+    featuredFinish: "008-PT Alpin Weiß",
+    image: "/images/products/membrane-shutters/designs/msd-02.jpg",
+    routingSpec: "45° Precision Chamfered Inner Frame • 18mm HDMR",
+    description:
+      "Clean architectural beveled inner perimeter over a crisp recessed center panel. Softens light transitions across bright white and pastel modular kitchens.",
+    idealFor: ["Contemporary Kitchens", "Master Bedroom Wardrobes", "Bathroom Vanities"],
+  },
+  {
+    designNo: "SW-MD-103",
+    name: "Heritage Stile & Rail Raised Panel",
+    styleTag: "Luxury Heritage",
+    featuredFinish: "004-PS Reed Green",
+    image: "/images/products/membrane-shutters/designs/msd-03.jpg",
+    routingSpec: "5-Piece Stile V-Groove + Stepped Center • 18mm HDMR",
+    description:
+      "Authentic 5-piece stile-and-rail joinery look with deep stepped center bevels — molded in a single monolithic membrane with zero open corner joints.",
+    idealFor: ["Botanical & Country Kitchens", "Statement Islands", "Walk-In Dressing Suites"],
+  },
+  {
+    designNo: "SW-MD-104",
+    name: "Slim Micro-Shaker Frame",
+    styleTag: "Modern Minimalist",
+    featuredFinish: "001-PS Frost White",
+    image: "/images/products/membrane-shutters/designs/msd-04.jpg",
+    routingSpec: "Slim 22mm Narrow Perimeter Frame • 18mm HDMR",
+    description:
+      "Ultra-slim Scandinavian micro-shaker border maximizing the flat central field. The top architect specification for quiet-luxury urban apartments.",
+    idealFor: ["Floor-to-Ceiling Wardrobes", "Minimalist Handleless Kitchens", "Study Credenzas"],
+  },
+  {
+    designNo: "SW-MD-105",
+    name: "Grand Double-Recessed Manor",
+    styleTag: "Bespoke Classical",
+    featuredFinish: "028-WG Vintage White Oak",
+    image: "/images/products/membrane-shutters/designs/msd-05.jpg",
+    routingSpec: "Deep Multi-Tier Concentric Routing • 18mm / 25mm HDMR",
+    description:
+      "Commanding concentric multi-tier routing showcasing rich cathedral woodgrain texture flowing continuously across every recessed bevel without foil stress.",
+    idealFor: ["Villa Kitchens", "Tall Pantry & Appliance Towers", "Heritage Bookcases"],
+  },
+  {
+    designNo: "SW-MD-106",
+    name: "Artisan Cross-Rail Shaker",
+    styleTag: "Nordic Farmhouse",
+    featuredFinish: "028-WG Vintage White Oak",
+    image: "/images/products/membrane-shutters/designs/msd-06.jpg",
+    routingSpec: "Extended Cross-Rail V-Grooves + Flat Panel • 18mm HDMR",
+    description:
+      "Crisp intersecting stile-and-rail V-grooves framing a wide recessed center panel, delivering authentic timber-frame character with zero maintenance.",
+    idealFor: ["Nordic & Japandi Kitchens", "Hinged Bedroom Wardrobes", "Foyer Storage"],
+  },
+];
+
 export const MEMBRANE_PROFILES = [
   {
     name: "Classic Shaker Door",
