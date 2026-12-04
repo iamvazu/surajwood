@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import CertificationsShowcase from "@/components/sections/CertificationsShowcase";
 import {
   generateOrganizationSchema,
   generateBreadcrumbSchema,
@@ -209,6 +210,11 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Official Certifications & Accreditations                           */}
+      {/* ------------------------------------------------------------------ */}
+      <CertificationsShowcase variant="light" />
 
       {/* ------------------------------------------------------------------ */}
       {/* Section 4 — The Directors                                         */}

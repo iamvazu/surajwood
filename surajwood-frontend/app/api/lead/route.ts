@@ -118,6 +118,21 @@ export async function POST(request: NextRequest) {
     }
 
     // -----------------------------------------------------------------------
+    // Forward to Hostinger Backend (surajwood-wa-agent) Lead Store
+    // -----------------------------------------------------------------------
+    const waAgentUrl = process.env.WA_AGENT_API_URL || "http://127.0.0.1:3005/api/leads";
+    try {
+      await fetch(waAgentUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(leadData),
+        signal: AbortSignal.timeout(4000),
+      });
+    } catch (waError) {
+      console.error("[SurajWood] Backend agent lead sync error:", waError);
+    }
+
+    // -----------------------------------------------------------------------
     // Automated Email Delivery & Team Notification
     // -----------------------------------------------------------------------
     try {

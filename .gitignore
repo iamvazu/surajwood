@@ -13,3 +13,5 @@ extracted_raw_images/
 **.node-persist**
 **_IGNORE_**
 # end managed
+
+deploy_log.txt
