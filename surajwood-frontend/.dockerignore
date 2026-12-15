@@ -1,0 +1,4 @@
+node_modules
+.git
+tsc_errors*.txt
+

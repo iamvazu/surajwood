@@ -327,15 +327,15 @@ class Website_leads extends CI_Controller
     {
         // Map inquiry type to Perfex lead status
         $status_map = [
-            'Request Quote'   => 1, // Hot (update these IDs to match your Perfex setup)
-            'Sample Kit'      => 2, // Warm
-            'Dealer Enquiry'  => 3, // Warm
-            'Technical Query'  => 4, // Cold
-            'Other'           => 5, // Default
+            'Request Quote'   => 1,
+            'Sample Kit'      => 2,
+            'Dealer Enquiry'  => 3,
+            'Technical Query' => 4,
+            'Other'           => 5,
         ];
-        
-        // Build lead data array for Perfex leads_model
+
         $lead_data = [
+            'hash'        => md5(uniqid(mt_rand(), true)),
             'name'        => $data['full_name'],
             'email'       => $data['email'],
             'phonenumber' => $data['phone'],
@@ -345,17 +345,18 @@ class Website_leads extends CI_Controller
             'assigned'    => self::DEFAULT_ASSIGNED_STAFF,
             'status'      => isset($status_map[$data['inquiry_type']]) ? $status_map[$data['inquiry_type']] : 1,
             'is_public'   => 1,
+            'dateadded'   => date('Y-m-d H:i:s'),
+            'addedfrom'   => self::DEFAULT_ASSIGNED_STAFF,
             'description' => $this->_build_description($data),
         ];
-        
-        // Add lead via Perfex model
-        $lead_id = $this->leads_model->add($lead_data);
-        
+
+        $this->db->insert('tblleads', $lead_data);
+        $lead_id = $this->db->insert_id();
+
         if ($lead_id) {
-            // Add custom field values
             $this->_save_custom_fields($lead_id, $data);
         }
-        
+
         return $lead_id;
     }
     

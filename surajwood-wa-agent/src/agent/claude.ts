@@ -486,9 +486,9 @@ async function processWithOpenRouter(
   let iterations = 0;
   const maxIterations = 5;
   const candidateModels = [
+    "google/gemini-2.0-flash-exp:free",
+    "meta-llama/llama-3.3-70b-instruct:free",
     CONFIG.openRouterModel || "openrouter/free",
-    "nex-agi/nex-n2.5-pro:free",
-    "nvidia/nemotron-3-super-120b-a12b:free",
   ];
 
   while (iterations < maxIterations) {
@@ -502,7 +502,7 @@ async function processWithOpenRouter(
           method: "POST",
           headers: {
             Authorization: `Bearer ${apiKey}`,
-            "HTTP-Referer": "https://surajwood.com",
+            "HTTP-Referer": "https://www.surajwood.com",
             "X-Title": "SurajWood WhatsApp Assistant",
             "Content-Type": "application/json",
           },
@@ -511,6 +511,7 @@ async function processWithOpenRouter(
             messages,
             tools: OPENROUTER_TOOLS,
           }),
+          signal: AbortSignal.timeout(15000),
         });
 
         if (res.ok) {

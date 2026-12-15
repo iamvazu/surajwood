@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   title: "SurajWood — India's Best Acrylic Sheet Brand & Panel Manufacturer",
   description:
     "SurajWood is India's leading manufacturer of high-gloss acrylic sheets, prelaminated PMMA panels, 3D Membrane Shutters, and AL-PROFHAN hardware for modular kitchens and wardrobes.",
-  alternates: { canonical: "https://surajwood.com" },
+  alternates: { canonical: "https://www.surajwood.com" },
   openGraph: {
     title: "SurajWood — India's Best Acrylic Sheet Brand & Membrane Shutter Manufacturer",
     description:
       "India's leading manufacturer of prelaminated PMMA acrylic sheets, high-gloss kitchen panels, 3D membrane shutters, and aluminum profiles. 95% mirror reflection with 10-year UV stability.",
-    url: "https://surajwood.com",
+    url: "https://www.surajwood.com",
     siteName: "SurajWood",
     locale: "en_IN",
     type: "website",

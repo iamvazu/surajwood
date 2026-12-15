@@ -15,3 +15,13 @@ extracted_raw_images/
 # end managed
 
 deploy_log.txt
+
+# Sensitive / local-only dumps & caches
+localhost.sql
+surajwood_missed_leads_for_perfex.csv
+__pycache__/
+surajwood-pi-pwa/node_modules/
+surajwood-pi-pwa/dist/
+surajwood-pi-pwa/saved-pis/
+surajwood-pi-pwa/rclone/
+surajwood-pi-pwa/.env

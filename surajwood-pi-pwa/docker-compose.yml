@@ -1,0 +1,23 @@
+services:
+  surajwood-pi-pwa:
+    build: .
+    container_name: surajwood-pi-pwa
+    restart: unless-stopped
+    ports:
+      - "3010:80"
+    environment:
+      - PORT=80
+      - SAVE_DIR=/data/saved-pis
+      - ONEDRIVE_FOLDER=${ONEDRIVE_FOLDER:-}
+    volumes:
+      - ./saved-pis:/data/saved-pis
+      - ./rclone:/root/.config/rclone
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.surajwood-pi-http.entrypoints=web"
+      - "traefik.http.routers.surajwood-pi-http.rule=Host(`pi.surajwood.com`)"
+      - "traefik.http.routers.surajwood-pi.entrypoints=websecure"
+      - "traefik.http.routers.surajwood-pi.rule=Host(`pi.surajwood.com`)"
+      - "traefik.http.routers.surajwood-pi.tls=true"
+      - "traefik.http.routers.surajwood-pi.tls.certresolver=letsencrypt"
+      - "traefik.http.services.surajwood-pi.loadbalancer.server.port=80"
