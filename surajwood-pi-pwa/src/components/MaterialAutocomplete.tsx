@@ -1,11 +1,12 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { Search, Package } from 'lucide-react';
+import { Search, Plus } from 'lucide-react';
 import { INVENTORY_MATERIALS, InventoryMaterial } from '../data/inventory';
 
 interface MaterialAutocompleteProps {
   value: string;
   onChange: (value: string) => void;
   onSelectMaterial: (material: InventoryMaterial) => void;
+  onAddCustom?: (customName: string) => void;
   placeholder?: string;
   className?: string;
   showSearchIcon?: boolean;
@@ -16,6 +17,7 @@ export const MaterialAutocomplete: React.FC<MaterialAutocompleteProps> = ({
   value,
   onChange,
   onSelectMaterial,
+  onAddCustom,
   placeholder = 'Type to search 406 SurajWood materials (e.g. "302 white", "acrymatte bwp")...',
   className = '',
   showSearchIcon = false,
@@ -81,9 +83,24 @@ export const MaterialAutocomplete: React.FC<MaterialAutocompleteProps> = ({
     setOpen(false);
   };
 
+  const handleAddCustom = () => {
+    const trimmed = value.trim();
+    if (!trimmed || !onAddCustom) return;
+    onAddCustom(trimmed);
+    if (clearOnSelect) {
+      onChange('');
+    }
+    setOpen(false);
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!open && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
       setOpen(true);
+      return;
+    }
+    if (e.key === 'Enter' && matches.length === 0 && value.trim() && onAddCustom) {
+      e.preventDefault();
+      handleAddCustom();
       return;
     }
     if (!open || matches.length === 0) return;
@@ -125,11 +142,34 @@ export const MaterialAutocomplete: React.FC<MaterialAutocompleteProps> = ({
 
       {open && (
         <div className="absolute z-50 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-64 overflow-y-auto">
+          {value.trim() && onAddCustom && (
+            <button
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                handleAddCustom();
+              }}
+              className="w-full px-3 py-2.5 text-left bg-red-50/70 hover:bg-red-100/80 border-b border-red-200/70 flex items-center gap-2 transition-colors"
+            >
+              <span className="w-5 h-5 rounded-full bg-[#C0392B] text-white flex items-center justify-center shrink-0">
+                <Plus className="w-3.5 h-3.5" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[#0F172A] truncate">
+                  Add &ldquo;{value.trim()}&rdquo; as Custom Product
+                </div>
+                <div className="text-[10px] text-slate-500">
+                  Press Enter or click to add manually
+                </div>
+              </div>
+            </button>
+          )}
           {matches.length === 0 ? (
-            <div className="px-3 py-3 text-xs text-slate-500 flex items-center gap-2">
-              <Package className="w-4 h-4 text-slate-400 shrink-0" />
-              <span>No stock match — press Tab or keep typing to use as a custom item.</span>
-            </div>
+            !onAddCustom && (
+              <div className="px-3 py-2.5 text-xs text-slate-500">
+                Custom item — keep typing to use this description.
+              </div>
+            )
           ) : (
             <ul className="py-1 divide-y divide-slate-100">
               {matches.map((mat, i) => (

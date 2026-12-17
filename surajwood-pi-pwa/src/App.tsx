@@ -553,35 +553,117 @@ export default function App() {
 
             <div className="mb-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
               <label className="block text-[11px] font-bold text-[#0F172A] uppercase tracking-wide mb-1.5">
-                Search Inventory Stock (406 Materials) &amp; Add
+                Search Inventory (406 Materials) or Type Any New Product
               </label>
-              <MaterialAutocomplete
-                value={quickSearch}
-                onChange={setQuickSearch}
-                showSearchIcon
-                clearOnSelect
-                placeholder='Type a few words (e.g. "302 white", "acrymatte bwp", "4008", "shutter")...'
-                onSelectMaterial={(mat: InventoryMaterial) => {
-                  const mappedUom = ["BOARD", "SQFT", "NOS", "MTR", "SET", "BOX"].includes(mat.uom.toUpperCase())
-                    ? mat.uom.toUpperCase()
-                    : "BOARD";
-                  setInvoice((prev) => ({
-                    ...prev,
-                    items: [
-                      ...prev.items,
-                      {
-                        id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                        description: mat.name,
-                        hsn: mat.hsn,
-                        quantity: 1,
-                        uom: mappedUom,
-                        rate: 0,
-                      },
-                    ],
-                  }));
-                  showToast(`Added "${mat.name}"`);
-                }}
-              />
+              <div className="flex gap-2 items-center">
+                <div className="flex-1">
+                  <MaterialAutocomplete
+                    value={quickSearch}
+                    onChange={setQuickSearch}
+                    showSearchIcon
+                    clearOnSelect
+                    placeholder='Search stock or type any custom product (e.g. "Acrylux HDHMR 3315")...'
+                    onSelectMaterial={(mat: InventoryMaterial) => {
+                      const mappedUom = ["BOARD", "SQFT", "NOS", "MTR", "SET", "BOX"].includes(mat.uom.toUpperCase())
+                        ? mat.uom.toUpperCase()
+                        : "BOARD";
+                      setInvoice((prev) => ({
+                        ...prev,
+                        items: [
+                          ...prev.items,
+                          {
+                            id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                            description: mat.name,
+                            hsn: mat.hsn,
+                            quantity: 1,
+                            uom: mappedUom,
+                            rate: 0,
+                          },
+                        ],
+                      }));
+                      showToast(`Added "${mat.name}"`);
+                    }}
+                    onAddCustom={(customName: string) => {
+                      const lower = customName.toLowerCase();
+                      const hsn =
+                        lower.includes("profile") || lower.includes("alumin")
+                          ? "76042990"
+                          : lower.includes("edge") || lower.includes("tape")
+                          ? "39205190"
+                          : lower.includes("shutter") || lower.includes("membrane")
+                          ? "998831"
+                          : "44111400";
+                      const uom =
+                        lower.includes("edge") || lower.includes("tape")
+                          ? "MTR"
+                          : lower.includes("shutter") || lower.includes("membrane")
+                          ? "SQFT"
+                          : lower.includes("profile") || lower.includes("alumin")
+                          ? "NOS"
+                          : "BOARD";
+                      setInvoice((prev) => ({
+                        ...prev,
+                        items: [
+                          ...prev.items,
+                          {
+                            id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                            description: customName,
+                            hsn,
+                            quantity: 1,
+                            uom,
+                            rate: 0,
+                          },
+                        ],
+                      }));
+                      showToast(`Added custom product "${customName}"`);
+                    }}
+                  />
+                </div>
+                {quickSearch.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const customName = quickSearch.trim();
+                      const lower = customName.toLowerCase();
+                      const hsn =
+                        lower.includes("profile") || lower.includes("alumin")
+                          ? "76042990"
+                          : lower.includes("edge") || lower.includes("tape")
+                          ? "39205190"
+                          : lower.includes("shutter") || lower.includes("membrane")
+                          ? "998831"
+                          : "44111400";
+                      const uom =
+                        lower.includes("edge") || lower.includes("tape")
+                          ? "MTR"
+                          : lower.includes("shutter") || lower.includes("membrane")
+                          ? "SQFT"
+                          : lower.includes("profile") || lower.includes("alumin")
+                          ? "NOS"
+                          : "BOARD";
+                      setInvoice((prev) => ({
+                        ...prev,
+                        items: [
+                          ...prev.items,
+                          {
+                            id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                            description: customName,
+                            hsn,
+                            quantity: 1,
+                            uom,
+                            rate: 0,
+                          },
+                        ],
+                      }));
+                      setQuickSearch("");
+                      showToast(`Added custom product "${customName}"`);
+                    }}
+                    className="px-3 py-2 rounded-lg bg-[#C0392B] hover:bg-[#a93226] text-white text-xs font-bold shrink-0 flex items-center gap-1 shadow-sm"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="space-y-3">
