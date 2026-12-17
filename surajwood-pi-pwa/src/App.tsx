@@ -29,6 +29,7 @@ import {
 
 const STORAGE_KEY = "surajwood_pi_history_v1";
 const COUNTER_KEY = "surajwood_pi_counter_v2";
+const CUSTOM_MATERIALS_KEY = "surajwood_pi_custom_materials_v1";
 
 function getTodayISO() {
   return new Date().toISOString().slice(0, 10);
@@ -80,6 +81,14 @@ export default function App() {
   );
   const [history, setHistory] = useState<ProformaInvoiceData[]>([]);
   const [quickSearch, setQuickSearch] = useState("");
+  const [customMaterials, setCustomMaterials] = useState<InventoryMaterial[]>(() => {
+    try {
+      const raw = localStorage.getItem(CUSTOM_MATERIALS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
   const [showHistory, setShowHistory] = useState(false);
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
   const [isGenerating, setIsGenerating] = useState(false);
@@ -98,7 +107,42 @@ export default function App() {
     } catch {
       // ignore
     }
+    fetch("/api/custom-materials")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.ok && Array.isArray(data.materials)) {
+          setCustomMaterials((prev) => {
+            const seen = new Set<string>();
+            const merged: InventoryMaterial[] = [];
+            for (const m of [...data.materials, ...prev]) {
+              const k = String(m.name || "").toLowerCase();
+              if (k && !seen.has(k)) {
+                seen.add(k);
+                merged.push(m);
+              }
+            }
+            localStorage.setItem(CUSTOM_MATERIALS_KEY, JSON.stringify(merged));
+            return merged;
+          });
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  const persistCustomMaterial = (name: string, hsn: string, uom: string) => {
+    const newMat: InventoryMaterial = { name, category: "Custom", hsn, uom, stock: 0 };
+    setCustomMaterials((prev) => {
+      if (prev.some((m) => m.name.toLowerCase() === name.toLowerCase())) return prev;
+      const updated = [newMat, ...prev];
+      localStorage.setItem(CUSTOM_MATERIALS_KEY, JSON.stringify(updated));
+      return updated;
+    });
+    fetch("/api/custom-materials", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newMat),
+    }).catch(() => {});
+  };
 
   if (!unlocked) {
     return <PinLock onUnlock={() => setUnlocked(true)} />;
@@ -560,6 +604,7 @@ export default function App() {
                   <MaterialAutocomplete
                     value={quickSearch}
                     onChange={setQuickSearch}
+                    extraMaterials={customMaterials}
                     showSearchIcon
                     clearOnSelect
                     placeholder='Search stock or type any custom product (e.g. "Acrylux HDHMR 3315")...'
@@ -615,7 +660,8 @@ export default function App() {
                           },
                         ],
                       }));
-                      showToast(`Added custom product "${customName}"`);
+                      persistCustomMaterial(customName, hsn, uom);
+                      showToast(`Added & saved "${customName}" to material list!`);
                     }}
                   />
                 </div>
@@ -656,7 +702,8 @@ export default function App() {
                         ],
                       }));
                       setQuickSearch("");
-                      showToast(`Added custom product "${customName}"`);
+                      persistCustomMaterial(customName, hsn, uom);
+                      showToast(`Added & saved "${customName}" to material list!`);
                     }}
                     className="px-3 py-2 rounded-lg bg-[#C0392B] hover:bg-[#a93226] text-white text-xs font-bold shrink-0 flex items-center gap-1 shadow-sm"
                   >
@@ -687,6 +734,7 @@ export default function App() {
                   <MaterialAutocomplete
                     value={item.description}
                     onChange={(val) => updateItem(item.id, "description", val)}
+                    extraMaterials={customMaterials}
                     placeholder="Type material name or search inventory..."
                     className="font-semibold border-slate-300"
                     onSelectMaterial={(mat: InventoryMaterial) => {

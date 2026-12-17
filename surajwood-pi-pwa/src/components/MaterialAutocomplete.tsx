@@ -7,6 +7,7 @@ interface MaterialAutocompleteProps {
   onChange: (value: string) => void;
   onSelectMaterial: (material: InventoryMaterial) => void;
   onAddCustom?: (customName: string) => void;
+  extraMaterials?: InventoryMaterial[];
   placeholder?: string;
   className?: string;
   showSearchIcon?: boolean;
@@ -18,7 +19,8 @@ export const MaterialAutocomplete: React.FC<MaterialAutocompleteProps> = ({
   onChange,
   onSelectMaterial,
   onAddCustom,
-  placeholder = 'Type to search 406 SurajWood materials (e.g. "302 white", "acrymatte bwp")...',
+  extraMaterials = [],
+  placeholder = 'Type to search SurajWood materials (e.g. "302 white", "acrymatte bwp")...',
   className = '',
   showSearchIcon = false,
   clearOnSelect = false,
@@ -27,15 +29,29 @@ export const MaterialAutocomplete: React.FC<MaterialAutocompleteProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const allMaterials = useMemo(() => {
+    if (!extraMaterials.length) return INVENTORY_MATERIALS;
+    const seen = new Set<string>();
+    const combined: InventoryMaterial[] = [];
+    for (const m of [...extraMaterials, ...INVENTORY_MATERIALS]) {
+      const k = m.name.toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        combined.push(m);
+      }
+    }
+    return combined;
+  }, [extraMaterials]);
+
   const matches = useMemo(() => {
     const q = value.trim().toLowerCase();
     if (!q) {
-      return INVENTORY_MATERIALS.slice(0, 20);
+      return allMaterials.slice(0, 20);
     }
     const tokens = q.split(/\s+/).filter(Boolean);
     const scored: { item: InventoryMaterial; score: number }[] = [];
 
-    for (const item of INVENTORY_MATERIALS) {
+    for (const item of allMaterials) {
       const hay = `${item.name} ${item.category} ${item.hsn}`.toLowerCase();
       let allMatch = true;
       let score = 0;
@@ -51,7 +67,8 @@ export const MaterialAutocomplete: React.FC<MaterialAutocompleteProps> = ({
         else score += 5;
       }
       if (allMatch) {
-        if (item.category === 'Finish Goods') score += 4;
+        if (item.category === 'Custom') score += 6;
+        else if (item.category === 'Finish Goods') score += 4;
         if (item.stock > 0) score += 2;
         scored.push({ item, score });
       }
@@ -59,7 +76,7 @@ export const MaterialAutocomplete: React.FC<MaterialAutocompleteProps> = ({
 
     scored.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name));
     return scored.slice(0, 25).map((s) => s.item);
-  }, [value]);
+  }, [value, allMaterials]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -189,7 +206,9 @@ export const MaterialAutocomplete: React.FC<MaterialAutocompleteProps> = ({
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span
                         className={`text-[10px] font-medium px-1.5 py-0.2 rounded ${
-                          mat.category === 'Finish Goods'
+                          mat.category === 'Custom'
+                            ? 'bg-indigo-50 text-indigo-700 border border-indigo-200/70'
+                            : mat.category === 'Finish Goods'
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
                             : 'bg-amber-50 text-amber-700 border border-amber-200/70'
                         }`}

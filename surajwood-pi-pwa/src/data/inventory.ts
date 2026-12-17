@@ -1,6 +1,6 @@
 export interface InventoryMaterial {
   name: string;
-  category: 'Finish Goods' | 'Raw Material';
+  category: 'Finish Goods' | 'Raw Material' | 'Custom';
   hsn: string;
   uom: string;
   stock: number;

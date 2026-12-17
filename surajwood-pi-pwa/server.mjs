@@ -6,9 +6,20 @@ import { execFile } from "node:child_process";
 const PORT = Number(process.env.PORT || 80);
 const DIST_DIR = path.resolve("dist");
 const SAVE_DIR = process.env.SAVE_DIR || "/data/saved-pis";
+const CUSTOM_MATERIALS_FILE = path.join(SAVE_DIR, "custom-materials.json");
 const ONEDRIVE_FOLDER = process.env.ONEDRIVE_FOLDER || "";
 
 fs.mkdirSync(SAVE_DIR, { recursive: true });
+
+function readCustomMaterials() {
+  try {
+    if (!fs.existsSync(CUSTOM_MATERIALS_FILE)) return [];
+    const parsed = JSON.parse(fs.readFileSync(CUSTOM_MATERIALS_FILE, "utf-8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -44,6 +55,50 @@ function syncToOneDrive(filePath) {
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+
+  // GET /api/custom-materials -> shared list of staff-added materials
+  if (req.method === "GET" && url.pathname === "/api/custom-materials") {
+    res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-cache" });
+    res.end(JSON.stringify({ ok: true, materials: readCustomMaterials() }));
+    return;
+  }
+
+  // POST /api/custom-materials -> persist a new custom material for all staff
+  if (req.method === "POST" && url.pathname === "/api/custom-materials") {
+    let body = "";
+    req.on("data", (chunk) => {
+      if (body.length < 64 * 1024) body += chunk.toString("utf-8");
+    });
+    req.on("end", () => {
+      try {
+        const item = JSON.parse(body);
+        const name = String(item?.name || "").trim();
+        if (!name) {
+          res.writeHead(400, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ ok: false, error: "Missing material name" }));
+          return;
+        }
+        const list = readCustomMaterials();
+        const exists = list.some((m) => String(m.name || "").toLowerCase() === name.toLowerCase());
+        if (!exists) {
+          list.unshift({
+            name,
+            category: "Custom",
+            hsn: String(item.hsn || "44111400"),
+            uom: String(item.uom || "BOARD"),
+            stock: 0,
+          });
+          fs.writeFileSync(CUSTOM_MATERIALS_FILE, JSON.stringify(list, null, 2), "utf-8");
+        }
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: true, materials: list }));
+      } catch (err) {
+        res.writeHead(400, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
 
   // POST /api/save-pi -> save PDF to /data/saved-pis + sync to OneDrive
   if (req.method === "POST" && url.pathname === "/api/save-pi") {
